@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://deh5oj6iur16o" path="res://ui/main_menu/main_menu_theme.tres" id="1_uhj5c"]
 [ext_resource type="Script" uid="uid://qnvgby7170py" path="res://ui/main_menu/button.gd" id="3_omy8q"]
 
-[node name="MainMenu" type="Control" unique_id=1656700142 node_paths=PackedStringArray("level_1", "level_2", "settings", "exit_game")]
+[node name="MainMenu" type="Control" unique_id=1656700142 node_paths=PackedStringArray("level_1", "settings", "exit_game")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mu8pm")
 level_1 = NodePath("CenterContainer/VBoxContainer/Start Game")
-level_2 = NodePath("")
 settings = NodePath("CenterContainer/VBoxContainer/Settings")
 exit_game = NodePath("CenterContainer/VBoxContainer/Exit Game Button")
 
@@ -24,7 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.18431373, 0.41568628, 0.59607846, 1)
+color = Color(0.33520827, 0.434768, 0.20909664, 1)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=665692826]
 layout_mode = 1
@@ -70,7 +69,7 @@ text = "Exit Game"
 flat = true
 script = ExtResource("3_omy8q")
 
-[node name="MiNiSNEK" type="RichTextLabel" parent="." unique_id=1403766728]
+[node name="minigolf" type="RichTextLabel" parent="." unique_id=1403766728]
 layout_mode = 0
 offset_left = 60.0
 offset_top = -1.0
@@ -78,7 +77,7 @@ offset_right = 260.0
 offset_bottom = 52.0
 theme = ExtResource("1_uhj5c")
 theme_override_font_sizes/normal_font_size = 66
-text = "Game"
+text = "minigolf"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1

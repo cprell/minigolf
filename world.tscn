@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bv1t0ds6ajg5"]
+
+[ext_resource type="PackedScene" uid="uid://bm0buf048bcsr" path="res://holes/base_hole.tscn" id="1_f3sb7"]
+
+[node name="World" type="Node2D" unique_id=564642640]
+
+[node name="H1" parent="." unique_id=1207805603 instance=ExtResource("1_f3sb7")]
+position = Vector2(84, 62)
+
+[node name="H2" parent="." unique_id=160689242 instance=ExtResource("1_f3sb7")]
+position = Vector2(-130, 9)
+
+[node name="H3" parent="." unique_id=457113331 instance=ExtResource("1_f3sb7")]
+position = Vector2(295, 168)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=24671869]
+position = Vector2(160, 90)

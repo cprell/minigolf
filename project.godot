@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Godot Template 2D"
-run/main_scene="uid://dp04mywfpxfun"
+config/name="Minigolf"
+run/main_scene="uid://dv4hx110g7jwk"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

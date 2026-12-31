@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkecmh7kmrln1"
-path="res://.godot/imported/border.png-ce4b882fb1c227266e51eee36cd7ddc1.ctex"
+uid="uid://cl4dkncxdnndm"
+path="res://.godot/imported/mingiolf_tileset_v1.png-2f51e352f36699ae53856ed3b4c24ff8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://shared/tilemaps/border.png"
-dest_files=["res://.godot/imported/border.png-ce4b882fb1c227266e51eee36cd7ddc1.ctex"]
+source_file="res://shared/tilesets/mingiolf_tileset_v1.png"
+dest_files=["res://.godot/imported/mingiolf_tileset_v1.png-2f51e352f36699ae53856ed3b4c24ff8.ctex"]
 
 [params]
 
