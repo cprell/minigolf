@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bv1t0ds6ajg5"]
 
 [ext_resource type="PackedScene" uid="uid://bm0buf048bcsr" path="res://holes/base_hole.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://dk4603csok5m7" path="res://camera_2d.gd" id="2_fj7yv"]
 
 [node name="World" type="Node2D" unique_id=564642640]
 
@@ -15,3 +16,4 @@ position = Vector2(295, 168)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=24671869]
 position = Vector2(160, 90)
+script = ExtResource("2_fj7yv")

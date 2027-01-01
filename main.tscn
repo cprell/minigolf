@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://dv4hx110g7jwk"]
 
 [ext_resource type="PackedScene" uid="uid://bv1t0ds6ajg5" path="res://world.tscn" id="1_ig7tw"]
+[ext_resource type="FontFile" uid="uid://c1dhiwin6yadu" path="res://shared/fonts/monogram.ttf" id="2_0xm2m"]
+[ext_resource type="Theme" uid="uid://d0wra2x2t8e2p" path="res://ui/hud_theme.tres" id="2_lquwl"]
+[ext_resource type="Theme" uid="uid://deh5oj6iur16o" path="res://ui/main_menu/main_menu_theme.tres" id="3_h2yge"]
+[ext_resource type="FontVariation" uid="uid://vwe60a7wjgw6" path="res://shared/fonts/gui_font_adjusted.tres" id="4_1bvp3"]
+
+[sub_resource type="Gradient" id="Gradient_h2yge"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h2yge"]
+gradient = SubResource("Gradient_h2yge")
+width = 21
 
 [node name="Main" type="Control" unique_id=1055877333]
 layout_mode = 3
@@ -17,6 +27,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_lquwl")
+theme_override_constants/separation = 0
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="HBoxContainer" unique_id=1974805020]
 layout_mode = 2
@@ -25,10 +37,360 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="HBoxContainer/SubViewportContainer" unique_id=392800521]
 handle_input_locally = false
-size = Vector2i(316, 180)
+size = Vector2i(242, 180)
 render_target_update_mode = 4
 
 [node name="World" parent="HBoxContainer/SubViewportContainer/SubViewport" unique_id=564642640 instance=ExtResource("1_ig7tw")]
+position = Vector2(-32, -9)
 
 [node name="HUD" type="PanelContainer" parent="HBoxContainer" unique_id=997326982]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme = ExtResource("2_lquwl")
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/HUD" unique_id=1848988774]
+layout_mode = 2
+theme = ExtResource("2_lquwl")
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HudVContainer" type="VBoxContainer" parent="HBoxContainer/HUD/MarginContainer" unique_id=249130723]
+layout_mode = 2
+theme = ExtResource("2_lquwl")
+
+[node name="HoleContainer" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer" unique_id=81995233]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = ExtResource("2_lquwl")
+
+[node name="Label" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/HoleContainer" unique_id=1219148490]
+layout_mode = 2
+theme = ExtResource("3_h2yge")
+theme_override_fonts/font = ExtResource("2_0xm2m")
+text = "Hole 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ParContainer" type="HBoxContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer" unique_id=387061618]
+layout_mode = 2
+theme = ExtResource("2_lquwl")
+
+[node name="Par" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/ParContainer" unique_id=592909698]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_lquwl")
+text = "Par"
+vertical_alignment = 1
+
+[node name="Amount" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/ParContainer" unique_id=1630895247]
+layout_mode = 2
+theme = ExtResource("2_lquwl")
+text = "5"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Divider" type="TextureRect" parent="HBoxContainer/HUD/MarginContainer/HudVContainer" unique_id=505168047]
+layout_mode = 2
+texture = SubResource("GradientTexture1D_h2yge")
+stretch_mode = 1
+
+[node name="ShotContainer" type="HBoxContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer" unique_id=588258791]
+layout_mode = 2
+
+[node name="Shot" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/ShotContainer" unique_id=1943276396]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_lquwl")
+text = "Shot"
+vertical_alignment = 1
+
+[node name="Amount" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/ShotContainer" unique_id=1879101087]
+layout_mode = 2
+theme = ExtResource("2_lquwl")
+text = "2"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Divider2" type="TextureRect" parent="HBoxContainer/HUD/MarginContainer/HudVContainer" unique_id=3976468]
+layout_mode = 2
+texture = SubResource("GradientTexture1D_h2yge")
+stretch_mode = 1
+
+[node name="TotalContainer" type="HBoxContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer" unique_id=135615741]
+layout_mode = 2
+
+[node name="Total" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/TotalContainer" unique_id=2145634815]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_lquwl")
+text = "Total"
+vertical_alignment = 1
+
+[node name="Amount" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/TotalContainer" unique_id=632519998]
+layout_mode = 2
+theme = ExtResource("2_lquwl")
+text = "67"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Divider3" type="TextureRect" parent="HBoxContainer/HUD/MarginContainer/HudVContainer" unique_id=1706460900]
+layout_mode = 2
+texture = SubResource("GradientTexture1D_h2yge")
+stretch_mode = 1
+
+[node name="Space" type="Control" parent="HBoxContainer/HUD/MarginContainer/HudVContainer" unique_id=1960703575]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="Table" type="GridContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer" unique_id=52235110]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 1
+columns = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=514787519]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Hole" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer" unique_id=850974671]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_1bvp3")
+text = "Hole"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=1949417399]
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Shots" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer2" unique_id=222763504]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Shots"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer3" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=572588209]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HoleNumber" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer3" unique_id=1322439070]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_1bvp3")
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer4" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=1811156922]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Par" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer4" unique_id=1736565714]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer5" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=2032967298]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HoleNumber" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer5" unique_id=206663055]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_1bvp3")
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer6" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=1556767786]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Par" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer6" unique_id=1920405678]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer7" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=95158909]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HoleNumber" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer7" unique_id=1648501425]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_1bvp3")
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer8" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=1446668021]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Par" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer8" unique_id=1207051903]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer9" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=272887557]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HoleNumber" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer9" unique_id=783643805]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_1bvp3")
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer10" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=1623664842]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Par" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer10" unique_id=2123437290]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer11" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=673916621]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HoleNumber" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer11" unique_id=1199317232]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_1bvp3")
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer12" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=285408726]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Par" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer12" unique_id=492811268]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer13" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=771058546]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HoleNumber" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer13" unique_id=2135585706]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_1bvp3")
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer14" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=1395722446]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Par" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer14" unique_id=101628731]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer15" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=881448503]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HoleNumber" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer15" unique_id=2125447058]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_1bvp3")
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer16" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=436047301]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Par" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer16" unique_id=451580114]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer17" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=793965638]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HoleNumber" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer17" unique_id=2011405184]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_1bvp3")
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer18" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=504650299]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Par" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer18" unique_id=1890408334]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer19" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=1139765416]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HoleNumber" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer19" unique_id=655551961]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_1bvp3")
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer20" type="PanelContainer" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table" unique_id=228356956]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Par" type="Label" parent="HBoxContainer/HUD/MarginContainer/HudVContainer/Table/PanelContainer20" unique_id=1938603512]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Space2" type="Control" parent="HBoxContainer/HUD/MarginContainer/HudVContainer" unique_id=2070274674]
+custom_minimum_size = Vector2(0, 4)
 layout_mode = 2

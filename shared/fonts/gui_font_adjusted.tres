@@ -1,0 +1,8 @@
+[gd_resource type="FontVariation" format=3 uid="uid://vwe60a7wjgw6"]
+
+[ext_resource type="FontFile" uid="uid://c1dhiwin6yadu" path="res://shared/fonts/monogram.ttf" id="1_ilruw"]
+
+[resource]
+base_font = ExtResource("1_ilruw")
+spacing_top = -3
+spacing_bottom = -1

@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://d0wra2x2t8e2p"]
+
+[ext_resource type="FontVariation" uid="uid://vwe60a7wjgw6" path="res://shared/fonts/gui_font_adjusted.tres" id="1_4lnw6"]
+
+[resource]
+default_font = ExtResource("1_4lnw6")
