@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://bv1t0ds6ajg5"]
 
+[ext_resource type="Script" uid="uid://ffvr5aqhhdfi" path="res://world.gd" id="1_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://bm0buf048bcsr" path="res://holes/base_hole.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://dk4603csok5m7" path="res://camera_2d.gd" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://byytjgw763t5b" path="res://entities/ball/ball.tscn" id="3_tlwt5"]
 
-[node name="World" type="Node2D" unique_id=564642640]
+[node name="World" type="Node2D" unique_id=564642640 node_paths=PackedStringArray("hole_1", "ball")]
+script = ExtResource("1_aqk2v")
+hole_1 = NodePath("H1")
+ball = NodePath("Ball")
 
 [node name="H1" parent="." unique_id=1207805603 instance=ExtResource("1_f3sb7")]
 position = Vector2(84, 62)
@@ -17,3 +22,5 @@ position = Vector2(295, 168)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=24671869]
 position = Vector2(160, 90)
 script = ExtResource("2_fj7yv")
+
+[node name="Ball" parent="." unique_id=1718491588 instance=ExtResource("3_tlwt5")]

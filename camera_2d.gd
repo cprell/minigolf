@@ -1,6 +1,9 @@
 extends Camera2D
 
 
+var camera_speed: float = 200.0
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -8,15 +11,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
-
-
-func _input(event: InputEvent) -> void:
-	if Input.is_action_pressed("camera_down"):
-		position.y += 32
-	elif Input.is_action_pressed("camera_up"):
-		position.y -= 32
-	elif Input.is_action_pressed("camera_left"):
-		position.x -= 32
-	elif Input.is_action_pressed("camera_right"):
-		position.x += 32
+	var direction = Vector2.ZERO
+	direction = Input.get_vector("camera_left", "camera_right", "camera_up", "camera_down")
+	position += direction * camera_speed * delta

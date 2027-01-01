@@ -37,6 +37,7 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="HBoxContainer/SubViewportContainer" unique_id=392800521]
 handle_input_locally = false
+canvas_item_default_texture_filter = 0
 size = Vector2i(242, 180)
 render_target_update_mode = 4
 
